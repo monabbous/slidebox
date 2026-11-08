@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 const defaults = () => ({
   width: 2, spacing: .33, deform: .1, duration: 200,
   family: 'Sine', direction: 'InOut', palette: 'brand',
-  colors: { accent: '#00b2b2', track: '#2a5b7c', border: '#5289a6', off: '#e8f6fa' }
+  colors: { accent: '#ffad76', track: '#34332e', border: '#827b6c', off: '#f6f1e5' }
 });
 let state = defaults();
 let restoreFrame1 = 0;
@@ -87,7 +87,7 @@ function paletteValues() {
   if (state.palette === 'system') return [
     'Field','color-mix(in srgb, ButtonBorder 65%, Field)','FieldText',systemAccent,systemAccent
   ];
-  if (state.palette === 'brand') return ['#2a5b7c','#5289a6','#e8f6fa','#00b2b2','#00b2b2'];
+  if (state.palette === 'brand') return ['var(--brand-track, #34332e)','var(--brand-border, #827b6c)','var(--brand-off, #f6f1e5)','var(--brand-on, #ffad76)','var(--brand-on, #ffad76)'];
   const c = state.colors;
   return [c.track,c.border,c.off,c.accent,c.accent];
 }
@@ -157,7 +157,7 @@ function render() {
   const notes={
     native:'Native controls use accent-color: auto. Slidebox uses a matching blue in light mode and SelectedItem in dark mode when AccentColor is unavailable.',
     system:'Uses Field, FieldText, ButtonBorder and SelectedItem (AccentColor where available). System colors may differ from native controls.',
-    brand:'The default nabous.dev palette: blue and teal, frosted tracks, and solid thumbs with pointer lighting.',
+    brand:'The nabous.dev palette: cream and charcoal, ember accents, frosted tracks, and solid thumbs with warm pointer lighting.',
     custom:'Native controls and Slidebox use the selected colors.'
   };
   $('paletteNote').textContent=notes[state.palette];

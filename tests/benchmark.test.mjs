@@ -131,8 +131,8 @@ test("graph branding preserves geometry and data and is idempotent", () => {
   assert.equal(brandSvg(themed), themed);
   assert.ok(themed.includes('viewBox="0 0 850 387"'));
   for (const value of ['x="235" y="20" width="499.763" height="18"', 'x1="721.6" x2="735"', "Median 59.9", "min 58.4, max 60.0"]) assert.ok(themed.includes(value));
-  assert.ok(themed.includes('fill="#00b2b2"'));
-  assert.ok(themed.includes('fill="#80b9ed"'));
-  assert.ok(themed.includes('fill="#082f46"'));
+  assert.ok(themed.includes('fill="#ffad76"'));
+  assert.ok(themed.includes('fill="#c7c0b2"'));
+  assert.ok(themed.includes('fill="#171715"'));
   assert.ok(themed.includes("color-scheme:dark"));
 });

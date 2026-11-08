@@ -4,10 +4,10 @@
 
 Elastic checkboxes and grouped radios. Still real inputs: labels, keyboard controls, forms, and disabled states work as usual.
 
-[![npm](https://img.shields.io/npm/v/@monabbous/slidebox?color=00b2b2)](https://www.npmjs.com/package/@monabbous/slidebox)
-[![License: ISC](https://img.shields.io/badge/license-ISC-2a5b7c)](https://www.npmjs.com/package/@monabbous/slidebox)
-[![Tailwind v3.4 / v4](https://img.shields.io/badge/Tailwind-v3.4%20%2F%20v4-2a5b7c)](#tailwind)
-![No runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-00b2b2)
+[![npm](https://img.shields.io/npm/v/@monabbous/slidebox?color=ffaa71)](https://www.npmjs.com/package/@monabbous/slidebox)
+[![License: ISC](https://img.shields.io/badge/license-ISC-34332e)](https://www.npmjs.com/package/@monabbous/slidebox)
+[![Tailwind v3.4 / v4](https://img.shields.io/badge/Tailwind-v3.4%20%2F%20v4-34332e)](#tailwind)
+![No runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-ffaa71)
 
 <p align="center">
   <img src="https://nabous.dev/project-assets/slidebox/assets/slidebox-demo.webp" width="520" alt="A Material-style native checkbox stretching and springing between checked and unchecked, using CSS">
@@ -149,7 +149,7 @@ Set defaults on a parent and override individual inputs:
 }
 
 .settings {
-  --slidebox-on: #00b2b2;
+  --slidebox-on: #ffad76;
 }
 
 .compact-switch {
@@ -246,7 +246,7 @@ Use Dart Sass. Importing the mixin module emits no CSS until you include a mixin
 
 ```scss
 @use "@monabbous/slidebox/scss/mixins" as slidebox with (
-  $defaults: (on: #00b2b2, duration: 250ms)
+  $defaults: (on: #ffad76, duration: 250ms)
 );
 
 .switch {
@@ -270,7 +270,7 @@ The experimental range has a separate module:
 
 ```scss
 @use "@monabbous/slidebox/scss/experimental" as experimental with (
-  $defaults: (on: #00b2b2, duration: 250ms)
+  $defaults: (on: #ffad76, duration: 250ms)
 );
 
 .volume { @include experimental.range((size: 28px, spacing: .33)); }
@@ -284,13 +284,13 @@ Import the mixins, then create a wrapper for project defaults:
 @import "@monabbous/slidebox/less/slidebox.less";
 
 .app-switch(@size: 28px; @width: 2; @spacing: .33) {
-  .slidebox(@size: @size; @width: @width; @spacing: @spacing; @on: #00b2b2; @duration: 250ms);
+  .slidebox(@size: @size; @width: @width; @spacing: @spacing; @on: #ffad76; @duration: 250ms);
 }
 
 .switch { .app-switch(); }
 .material-switch { .app-switch(@width: 2.5; @spacing: -.33); }
 .small-switch { .app-switch(@size: 18px); }
-.view-picker { .slidebox-group(@on: #00b2b2; @selected-text: #063c59); }
+.view-picker { .slidebox-group(@on: #ffad76; @selected-text: #1c1b17); }
 ```
 
 The import emits no CSS on its own. Use semicolons between arguments, especially with timing functions containing commas. With the Less CLI, add `--include-path=node_modules`.
@@ -300,7 +300,7 @@ For the experimental range:
 ```less
 @import "@monabbous/slidebox/less/experimental.less";
 
-.volume { .slidebox-range(@size: 28px; @spacing: .33; @on: #00b2b2); }
+.volume { .slidebox-range(@size: 28px; @spacing: .33; @on: #ffad76); }
 ```
 
 ## Tailwind
@@ -313,7 +313,7 @@ The plugin is included in this package. Use your existing Tailwind setup; it sup
 @import "tailwindcss";
 @plugin "@monabbous/slidebox/tailwind/index.cjs" {
   size: 28px;
-  on: #00b2b2;
+  on: #ffad76;
   duration: 250ms;
 }
 ```
@@ -329,7 +329,7 @@ module.exports = {
   plugins: [
     require("@monabbous/slidebox/tailwind/index.cjs")({
       size: "28px",
-      on: "#00b2b2",
+      on: "#ffad76",
       duration: "250ms",
     }),
   ],
@@ -340,7 +340,7 @@ module.exports = {
 
 ```html
 <label>
-  <input class="slidebox slidebox-width-[2.5] slidebox-spacing-[-0.33] slidebox-on-teal-500"
+  <input class="slidebox slidebox-width-[2.5] slidebox-spacing-[-0.33] slidebox-on-orange-400"
     type="checkbox">
   Enable sound
 </label>
@@ -360,9 +360,9 @@ module.exports = {
 No extra component stylesheet imports are needed. Classes are generated when used.
 
 - Every control accepts arbitrary values: `slidebox-deform-[0.2]`, `slidebox-duration-[350ms]`, `slidebox-easing-[var(--ease-in-out-elastic)]`.
-- Colors use your palette: `slidebox-on-teal-500`, `slidebox-track-slate-900`, `slidebox-text-white`, `slidebox-selected-text-slate-950`.
+- Colors use your palette: `slidebox-on-orange-400`, `slidebox-track-stone-900`, `slidebox-text-stone-100`, `slidebox-selected-text-stone-950`.
 - Duration, easing, and radius also use the corresponding Tailwind themes: `slidebox-duration-300`, `slidebox-easing-linear`, `slidebox-radius-lg`.
-- Variants work normally: `dark:slidebox-on-teal-300`, `md:slidebox-size-[36px]`.
+- Variants work normally: `dark:slidebox-on-orange-300`, `md:slidebox-size-[36px]`.
 - Use `slidebox-size-*` to resize a checkbox, not `h-*`. Its geometry follows font size. Ranges use normal width utilities such as `w-64`.
 - Keep complete class names in source so Tailwind can detect them.
 

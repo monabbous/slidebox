@@ -63,10 +63,17 @@ test("example colors remain side by side independently of the playground palette
   const browser = page.getByRole("checkbox", { name: "Default, browser colors", exact: true });
   for (const palette of ["brand", "native", "system", "custom"]) {
     await page.locator("#palette").selectOption(palette);
-    await expect(brand).toHaveCSS("backdrop-filter", hosted ? "blur(40px)" : "none");
+    await expect(brand).toHaveCSS("backdrop-filter", hosted ? "blur(40px) saturate(1)" : "none");
     await expect(browser).toHaveCSS("backdrop-filter", "none");
     await expect(browser).toHaveCSS("background-image", "none");
-    expect(await brand.evaluate(el => getComputedStyle(el).getPropertyValue("--_on").trim())).toBe("#00b2b2");
+    expect(await brand.evaluate(el => {
+      const sample = document.createElement("span");
+      sample.style.color = getComputedStyle(el).getPropertyValue("--_on");
+      el.after(sample);
+      const color = getComputedStyle(sample).color;
+      sample.remove();
+      return color;
+    })).toBe("rgb(255, 173, 118)");
   }
 });
 
@@ -81,11 +88,11 @@ test("palette state works standalone and uses host glass when supplied", async (
   await page.goto("./");
   await expect(page.locator("#palette")).toHaveValue("brand");
   await expect(page.locator("body")).toHaveClass(/brand-glass/);
-  await expect(page.locator("#switch")).toHaveCSS("backdrop-filter", hosted ? "blur(40px)" : "none");
+  await expect(page.locator("#switch")).toHaveCSS("backdrop-filter", hosted ? "blur(40px) saturate(1)" : "none");
   await expect(page.locator("#switch")).toHaveCSS("box-shadow", "none");
   if (hosted) {
     expect(await page.locator("#switch").evaluate(el => getComputedStyle(el, "::after").backgroundImage)).toContain("radial-gradient");
-    expect(await page.locator("#switch").evaluate(el => getComputedStyle(el, "::after").backgroundImage)).toContain("linear-gradient(rgb(0, 178, 178), rgb(0, 178, 178))");
+    expect(await page.locator("#switch").evaluate(el => getComputedStyle(el, "::after").backgroundColor)).toBe("rgb(255, 173, 118)");
   }
   await page.locator("#palette").selectOption("native");
   await expect(page.locator("body")).not.toHaveClass(/brand-glass/);
@@ -94,14 +101,14 @@ test("palette state works standalone and uses host glass when supplied", async (
   await expect(page.locator("#palette")).toHaveValue("brand");
 });
 
-test("cards use the nabous.dev About border recipe", async ({ page }) => {
+test("cards use the nabous.dev Lumenmorph border recipe", async ({ page }) => {
   test.skip(!hosted, "Website styling is owned and supplied by nabous.dev, not the standalone project.");
   await page.goto("./");
   const card = page.locator("#checkboxPresets");
   await expect(card).toHaveCSS("border-top-width", "2px");
   const border = await card.evaluate(el => {
     const style = getComputedStyle(el, "::before");
-    return { width: style.borderTopWidth, mask: style.maskComposite, background: style.backgroundImage, pointerEvents: style.pointerEvents };
+    return { width: style.paddingTop, mask: style.maskComposite, background: style.backgroundImage, pointerEvents: style.pointerEvents };
   });
   expect(border.width).toBe("2px");
   expect(border.mask).toContain("exclude");
@@ -115,7 +122,7 @@ test("checkbox thumbs paint above the glowing track border", async ({ page }) =>
   for (const selector of ["#switch", "#checkboxDefault", "#checkboxMaterial", "#checkboxIos"]) {
     const layers = await page.locator(selector).evaluate(el => ({
       isolation: getComputedStyle(el).isolation,
-      border: Number(getComputedStyle(el, "::before").zIndex),
+      border: getComputedStyle(el, "::before").zIndex === "auto" ? 0 : Number(getComputedStyle(el, "::before").zIndex),
       thumb: Number(getComputedStyle(el, "::after").zIndex),
     }));
     expect(layers.isolation).toBe("isolate");
@@ -132,7 +139,8 @@ test("range has its own section below the playground with optional host lighting
   await expect(range.getByRole("heading", { name: "Range slider", exact: true })).toBeVisible();
   await expect(range.getByText("Experimental", { exact: true })).toBeVisible();
   if (hosted) {
-    expect(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundImage)).toContain("at 50% 100%");
+    expect(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundImage)).toBe("none");
+    expect(await page.locator("body").evaluate(el => Number(getComputedStyle(el, "::after").opacity))).toBeLessThanOrEqual(.02);
     expect(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundAttachment)).toContain("fixed");
   }
 });

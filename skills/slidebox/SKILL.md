@@ -58,7 +58,7 @@ Keep the real input and label. Checkbox attributes, keyboard behavior, checked s
 .settings {
   color-scheme: light dark;
   --slidebox-size: 28px;
-  --slidebox-on: #00b2b2;
+  --slidebox-on: #ffad76;
   --slidebox-duration: 250ms;
 }
 ```

@@ -19,6 +19,13 @@
     "duration": "350ms",
     "easing": "easeInOutElastic"
   },
+  "palette": {
+    "canvas": "#f7f6f2",
+    "track": "#e8e6df",
+    "border": "#a19e94",
+    "off": "#34332e",
+    "on": "#a54117"
+  },
   "encoding": "Lossless animated WebP from full-resolution browser PNG frames, loop=0; no upscaling",
   "caption": "Automated demonstration of the actual CSS component, rendered at 1920×1080. Original author-recorded clips remain unchanged."
 }

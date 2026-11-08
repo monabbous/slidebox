@@ -100,7 +100,7 @@ You can change the width, thumb spacing, deformation, colors, and motion. Negati
 
 These are geometry presets, not exact replicas of those interfaces. The elastic version at the top is another combination of the same controls.
 
-The [playground](https://nabous.dev/lab/slidebox/) puts my blue-and-teal theme beside browser colors. I wanted to see the shape and movement without mistaking the extra styling for the component itself.
+The [playground](https://nabous.dev/lab/slidebox/) puts the current cream-and-charcoal theme, with ember accents, beside browser colors. The recordings above show the earlier blue-and-teal styling. I wanted to see the shape and movement without mistaking the extra styling for the component itself.
 
 If you've read my [glassmorphism post](https://dev.to/nabous/weekend-hobby-playing-with-light-glass-and-css-1h2), you'll recognize the colors and pointer glow. I want to turn that glass effect into a Tailwind npm package after this one. The early building blocks are already in the [nabous.dev GitHub repo](https://github.com/monabbous/nabous.dev/blob/master/src/styles/glassmorphism.css) if you want to try them before the package is ready.
 

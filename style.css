@@ -1,16 +1,28 @@
 /* Standalone playground baseline. nabous.dev supplies its own fonts, header,
    icons, glass theme, and studio layout when hosting this content. */
-:root { color-scheme: dark; font: 14px/1.6 ui-monospace, monospace; }
+:root { color-scheme: light dark; font: 14px/1.6 ui-monospace, monospace;
+  --playground-bg: light-dark(#f7f6f2, #171715); --playground-ink: light-dark(#1c1b17, #f6f1e5);
+  --playground-line: light-dark(#a19e94, #827b6c); --playground-accent: light-dark(#a54117, #ffad76);
+  --brand-track: light-dark(#e8e6df, #34332e); --brand-border: light-dark(#a19e94, #827b6c);
+  --brand-off: light-dark(#1c1b17, #f6f1e5); --brand-on: light-dark(#a54117, #ffad76);
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: #101b24; color: #e8f6fa; }
+:root { scrollbar-color: var(--playground-line) var(--playground-bg); scrollbar-width: thin; }
+.preview, .presets-scroll { scrollbar-color: var(--brand-border) var(--brand-track); scrollbar-width: thin; }
+:root::-webkit-scrollbar, .presets-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+:root::-webkit-scrollbar-track { background: var(--playground-bg); }
+:root::-webkit-scrollbar-thumb { background: var(--playground-line); border: 3px solid var(--playground-bg); border-radius: 6px; }
+.presets-scroll::-webkit-scrollbar-track { background: var(--brand-track); }
+.presets-scroll::-webkit-scrollbar-thumb { background: var(--brand-border); border: 3px solid var(--brand-track); border-radius: 6px; }
+body { margin: 0; background: var(--playground-bg); color: var(--playground-ink); }
 button, input, select { font: inherit; }
 button, label[for], select { cursor: pointer; }
 [hidden] { display: none !important; }
-a { color: #80efdf; }
+a { color: var(--playground-accent); }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
 .page { max-width: 1100px; margin: auto; padding: 24px; }
 .intro { margin-bottom: 24px; }
-.card { border: 1px solid #467b96; border-radius: 4px; margin-bottom: 20px; min-width: 0; overflow: hidden; }
+.card { border: 1px solid var(--playground-line); border-radius: 4px; margin-bottom: 20px; min-width: 0; overflow: hidden; }
 .card-header, .studio-bar, .action-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; }
 .studio-layout, .workspace { min-width: 0; }
 .preview { padding: 24px; color-scheme: dark; background: #202327; color: #f7f7f7; }
@@ -56,7 +68,7 @@ pre { max-width: 100%; overflow: auto; font-size: 12px; }
   font-size: 36px; vertical-align: middle; margin: 6px 0;
 }
 .preset-browser .slidebox { --_track: Field; --_border: ButtonBorder; --_off: FieldText; --_on: light-dark(#0b75ff, SelectedItem); }
-.preset-brand .slidebox { --_track: #2a5b7c; --_border: #5289a6; --_off: #e8f6fa; --_on: #00b2b2; }
+.preset-brand .slidebox { --_track: var(--brand-track); --_border: var(--brand-border); --_off: var(--brand-off); --_on: var(--brand-on); }
 .range-example label { margin-bottom: 12px; }
 @media (max-width: 600px) { .page { padding: 16px; } .studio-comparisons, .easing-form { grid-template-columns: 1fr; } }
 
